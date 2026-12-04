@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>1Р2 — учебная группа | 2026-2030</title>
+<meta name="description" content="Сайт учебной группы 1Р2: актив и навигатор по ролям, календарь дней рождения, чаты ВКонтакте, классный руководитель и контакты студентов." />
+<meta name="theme-color" content="#f4fafa" id="metaTheme" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="1Р2" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<script>(function(){try{var p=new URLSearchParams(location.search);var q=p.get('theme');var t=q==='dark'||q==='light'?q:localStorage.getItem('group_1r2_theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);if(p.get('shot')==='1'){document.documentElement.setAttribute('data-shot','1');}}catch(e){}})();</script>
+</head>
+<body data-root="">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="1Р2 — на главную">
+      <span class="brand__mark">1Р2</span>
+      <span class="brand__text">учебная группа</span>
+    </a>
+    <nav class="site-nav" id="siteNav" aria-label="Основная навигация">
+      <a href="#active">Актив</a>
+      <a href="#birthdays">Дни рождения</a>
+      <a href="#chats">Чаты</a>
+      <a href="#teacher"><span class="nav-full">Классный руководитель</span><span class="nav-short">Руководитель</span></a>
+      <a href="#list">Список группы</a>
+    </nav>
+    <div class="header-controls">
+      <button class="icon-btn view-toggle" id="viewToggle" type="button" aria-label="Открыть мобильную версию сайта" title="Мобильная версия сайта">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.6"></rect><path d="M10.6 5.4h2.8"></path></svg>
+      </button>
+      <button class="app-install" id="installBtn" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+        <span>Установить</span>
+      </button>
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему" aria-pressed="false" title="Светлая / тёмная тема">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path></svg>
+      </button>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav">
+        <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <span class="eyebrow">Учебная группа · 2026-2030</span>
+        <h1 class="hero__title">1Р2</h1>
+        <p class="hero__lead">Актив, чаты и контакты нашей группы — в одном месте.</p>
+        <div class="hero__stats" aria-label="Коротко о группе">
+          <div class="hero__stat"><b id="statStudents">25</b><span>студентов</span></div>
+          <div class="hero__stat"><b id="statActive">9</b><span>в активе</span></div>
+          <div class="hero__stat"><b id="statChats">12</b><span>чатов</span></div>
+        </div>
+      </div>
+      <div class="hero__deco" aria-hidden="true">
+        <span class="hero__deco-year">2026</span>
+        <span class="hero__deco-line"></span>
+        <span class="hero__deco-year">2030</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="birthday-banner" id="birthdayBanner" hidden></div>
+  </div>
+
+  <section class="section section--active" id="active">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Наша команда</span>
+        <h2 class="section-title">Актив группы</h2>
+        <p class="section-sub">Люди, которые помогают группе: кто за что отвечает.</p>
+      </div>
+      <div class="active-grid" id="activeGrid">
+<a class="active-card" href="students/11.html" data-role="Староста">
+  <span class="active-card__avatar" aria-hidden="true">ЛУ</span>
+  <span class="active-card__role">Староста</span>
+  <span class="active-card__name">Лешкова Ульяна Константиновна</span>
+  <span class="active-card__arrow" aria-hidden="true">→</span>
+</a>
+<a class="active-card" href="students/03.html" data-role="Заместитель старосты">
+  <span class="active-card__avatar" aria-hidden="true">БА</span>
+  <span class="active-card__role">Заместитель старосты</span>
+  <span class="active-card__name">Бунин Андрей Иванович</span>
+  <span class="active-card__arrow" aria-hidden="true">→</span>
+</a>
+<a class="active-card" href="students/21.html" data-role="Заместитель старосты">
+  <span class="active-card__avatar" aria-hidden="true">ЧА</span>
+  <span class="active-card__role">Заместитель старосты</span>
+  <span class="active-card__name">Чурилкина Анна Владимировна</span>
+  <span class="active-card__arrow" aria-hidden="true">→</span>
+</a>
+<a class="active-card" href="students/17.html" data-role="Ответственный за дежурство">
+  <span class="active-card__avatar" aria-hidden="true">СП</span>
+  <span class="active-card__role">Ответственный за дежурство</span>
+  <span class="active-card__name">Сафронов Павел Максимович</span>
+  <span class="active-card__arrow" aria-hidden="true">→</span>
+</a>
+<a class="active-card" href="students/10.html" data-role="Ответственная за журнал">
+  <span class="active-card__avatar" aria-hidden="true">КУ</span>
+  <span class="active-card__role">Ответственная за журнал</span>
+  <span class="active-card__name">Курманаева Ульяна Игоревна</span>
+  <span class="active-card__arrow" aria-hidden="true">→</span>
+</a>
+<a class="active-card" href="students/24.html" data-role="Культорг">
+  <span class="active-card__avatar" aria-hidden="true">ША</span>
+  <span class="active-card__role">Культорг</span>
+  <span class="active-card__name">Шереметьева Александра Владимировна</span>
+  <span class="active-card__arrow" aria-hidden="true">→</span>
+</a>
+<a class="active-card" href="students/04.html" data-role="Культорг">
+  <span class="active-card__avatar" aria-hidden="true">ВА</span>
+  <span class="active-card__role">Культорг</span>
+  <span class="active-card__name">Воронина Анастасия Сергеевна</span>
+  <span class="active-card__arrow" aria-hidden="true">→</span>
+</a>
+<a class="active-card" href="students/14.html" data-role="Ответственный за спортивные мероприятия">
+  <span class="active-card__avatar" aria-hidden="true">ПЕ</span>
+  <span class="active-card__role">Ответственный за спортивные мероприятия</span>
+  <span class="active-card__name">Патрикеев Егор Николаевич</span>
+  <span class="active-card__arrow" aria-hidden="true">→</span>
+</a>
+<a class="active-card" href="students/18.html" data-role="Профорг">
+  <span class="active-card__avatar" aria-hidden="true">УА</span>
+  <span class="active-card__role">Профорг</span>
+  <span class="active-card__name">Усманов Артур Ильнурович</span>
+  <span class="active-card__arrow" aria-hidden="true">→</span>
+</a>
+      </div>
+
+      <div class="role-block">
+        <div class="role-block__head">
+          <span class="section-kicker">Навигатор по группе</span>
+          <h3 class="role-block__title">Кто есть кто</h3>
+          <p class="role-block__sub">Нажмите на роль — узнаете, чем занимается человек, и сразу отфильтруете список группы.</p>
+        </div>
+        <div class="role-grid" id="roleGrid">
+<button class="role-card" type="button" data-role-filter="Староста">
+  <span class="role-card__top">
+    <span class="role-card__short" aria-hidden="true">СТ</span>
+    <span class="role-card__count">1 чел.</span>
+  </span>
+  <span class="role-card__name">Староста</span>
+  <span class="role-card__desc">Координирует группу, держит связь с классным руководителем и отвечает за организационные вопросы.</span>
+  <span class="role-card__people"><span class="role-card__person">Лешкова Ульяна Константиновна</span></span>
+  <span class="role-card__cta">Показать в списке <span aria-hidden="true">→</span></span>
+</button>
+<button class="role-card" type="button" data-role-filter="Заместитель старосты">
+  <span class="role-card__top">
+    <span class="role-card__short" aria-hidden="true">ЗС</span>
+    <span class="role-card__count">2 чел.</span>
+  </span>
+  <span class="role-card__name">Заместитель старосты</span>
+  <span class="role-card__desc">Помогает старосте и подменяет её, когда нужно решить вопрос по учёбе или группе.</span>
+  <span class="role-card__people"><span class="role-card__person">Бунин Андрей Иванович</span><span class="role-card__person">Чурилкина Анна Владимировна</span></span>
+  <span class="role-card__cta">Показать в списке <span aria-hidden="true">→</span></span>
+</button>
+<button class="role-card" type="button" data-role-filter="Профорг">
+  <span class="role-card__top">
+    <span class="role-card__short" aria-hidden="true">ПФ</span>
+    <span class="role-card__count">1 чел.</span>
+  </span>
+  <span class="role-card__name">Профорг</span>
+  <span class="role-card__desc">Отвечает за стипендии, профсоюзные путёвки и защиту интересов студентов.</span>
+  <span class="role-card__people"><span class="role-card__person">Усманов Артур Ильнурович</span></span>
+  <span class="role-card__cta">Показать в списке <span aria-hidden="true">→</span></span>
+</button>
+<button class="role-card" type="button" data-role-filter="Культорг">
+  <span class="role-card__top">
+    <span class="role-card__short" aria-hidden="true">КЛ</span>
+    <span class="role-card__count">2 чел.</span>
+  </span>
+  <span class="role-card__name">Культорг</span>
+  <span class="role-card__desc">Придумывает праздники, мероприятия и поздравления — отвечает за настроение группы.</span>
+  <span class="role-card__people"><span class="role-card__person">Воронина Анастасия Сергеевна</span><span class="role-card__person">Шереметьева Александра Владимировна</span></span>
+  <span class="role-card__cta">Показать в списке <span aria-hidden="true">→</span></span>
+</button>
+<button class="role-card" type="button" data-role-filter="Ответственная за журнал">
+  <span class="role-card__top">
+    <span class="role-card__short" aria-hidden="true">ЖР</span>
+    <span class="role-card__count">1 чел.</span>
+  </span>
+  <span class="role-card__name">Ответственная за журнал</span>
+  <span class="role-card__desc">Заполняет журнал и следит за посещаемостью, помогает с документами группы.</span>
+  <span class="role-card__people"><span class="role-card__person">Курманаева Ульяна Игоревна</span></span>
+  <span class="role-card__cta">Показать в списке <span aria-hidden="true">→</span></span>
+</button>
+<button class="role-card" type="button" data-role-filter="Ответственный за дежурство">
+  <span class="role-card__top">
+    <span class="role-card__short" aria-hidden="true">ДЖ</span>
+    <span class="role-card__count">1 чел.</span>
+  </span>
+  <span class="role-card__name">Ответственный за дежурство</span>
+  <span class="role-card__desc">Составляет график дежурств и следит, чтобы кабинет оставался в порядке.</span>
+  <span class="role-card__people"><span class="role-card__person">Сафронов Павел Максимович</span></span>
+  <span class="role-card__cta">Показать в списке <span aria-hidden="true">→</span></span>
+</button>
+<button class="role-card" type="button" data-role-filter="Ответственный за спортивные мероприятия">
+  <span class="role-card__top">
+    <span class="role-card__short" aria-hidden="true">СП</span>
+    <span class="role-card__count">1 чел.</span>
+  </span>
+  <span class="role-card__name">Ответственный за спортивные мероприятия</span>
+  <span class="role-card__desc">Организует спортивные события, собирает команды и держит связь с физкультурой.</span>
+  <span class="role-card__people"><span class="role-card__person">Патрикеев Егор Николаевич</span></span>
+  <span class="role-card__cta">Показать в списке <span aria-hidden="true">→</span></span>
+</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--birthdays" id="birthdays">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div>
+          <span class="section-kicker">Календарь</span>
+          <h2 class="section-title">Ближайшие дни рождения</h2>
+          <p class="section-sub">Только то, что важно не пропустить: дни рождения на текущий и следующий месяц.</p>
+        </div>
+        <div class="birthday-cake" aria-hidden="true">🎂</div>
+      </div>
+      <div class="birthday-list" id="birthdayList"></div>
+      <noscript><p class="list-status">Включите JavaScript, чтобы увидеть календарь дней рождения.</p></noscript>
+      <p class="list-status birthday-period" id="birthdayPeriod"></p>
+    </div>
+  </section>
+
+  <section class="section" id="chats">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">ВКонтакте</span>
+        <h2 class="section-title">Чаты группы</h2>
+        <p class="section-sub">Нажмите на название — откроется чат. Сами ссылки не показываем.</p>
+      </div>
+      <div class="chat-grid" id="chatGrid">
+<a class="chat-link" href="https://vk.me/join/l8fU40f6duMfiOu6B_6wAyBSyVr0cct4ByA=" target="_blank" rel="noopener" data-chat="С куратором">
+  <img class="chat-link__icon" src="assets/icons/vk.png" alt="" width="24" height="24" />
+  <span class="chat-link__name">С куратором</span>
+  <span class="chat-link__arrow" aria-hidden="true">↗</span>
+</a>
+<a class="chat-link" href="https://vk.me/join/Sl4WlmaVoUb5SN3nWZ2WVccg4F69WYLJnxA=" target="_blank" rel="noopener" data-chat="Без учителя">
+  <img class="chat-link__icon" src="assets/icons/vk.png" alt="" width="24" height="24" />
+  <span class="chat-link__name">Без учителя</span>
+  <span class="chat-link__arrow" aria-hidden="true">↗</span>
+</a>
+<a class="chat-link" href="https://vk.me/join/qGrPEPnfCCmK4CG8RQhMoaH0QeksiotoSbw=" target="_blank" rel="noopener" data-chat="Общий чат">
+  <img class="chat-link__icon" src="assets/icons/vk.png" alt="" width="24" height="24" />
+  <span class="chat-link__name">Общий чат</span>
+  <span class="chat-link__arrow" aria-hidden="true">↗</span>
+</a>
+<a class="chat-link" href="https://vk.me/join/ouJAQz6FC29eteYT0pz0DNX6Ekidmv28eMM=" target="_blank" rel="noopener" data-chat="Информатика">
+  <img class="chat-link__icon" src="assets/icons/vk.png" alt="" width="24" height="24" />
+  <span class="chat-link__name">Информатика</span>
+  <span class="chat-link__arrow" aria-hidden="true">↗</span>
+</a>
+<a class="chat-link" href="https://vk.me/join/Um11yIS0SyJ4kNygP2U/UsjCdmq/fNy_Qo8=" target="_blank" rel="noopener" data-chat="Математика, Физика">
+  <img class="chat-link__icon" src="assets/icons/vk.png" alt="" width="24" height="24" />
+  <span class="chat-link__name">Математика, Физика</span>
+  <span class="chat-link__arrow" aria-hidden="true">↗</span>
+</a>
+<a class="chat-link" href="https://vk.me/join/AcOlw2dVO83XAAiNRnA6vZ_yCeJN4AFCIAQ=" target="_blank" rel="noopener" data-chat="Биология, Химия">
+  <img class="chat-link__icon" src="assets/icons/vk.png" alt="" width="24" height="24" />
+  <span class="chat-link__name">Биология, Химия</span>
+  <span class="chat-link__arrow" aria-hidden="true">↗</span>
+</a>
+<a class="chat-link" href="https://vk.me/join/AcOlw2dVO83XAAiNRnA6vZ_yCeJN4AFCIAQ=" target="_blank" rel="noopener" data-chat="История">
+  <img class="chat-link__icon" src="assets/icons/vk.png" alt="" width="24" height="24" />
+  <span class="chat-link__name">История</span>
+  <span class="chat-link__arrow" aria-hidden="true">↗</span>
+</a>
+<a class="chat-link" href="https://vk.me/join/l8fU40f6duMfiOu6B_6wAyBSyVr0cct4ByA=" target="_blank" rel="noopener" data-chat="Русский язык, Литература">
+  <img class="chat-link__icon" src="assets/icons/vk.png" alt="" width="24" height="24" />
+  <span class="chat-link__name">Русский язык, Литература</span>
+  <span class="chat-link__arrow" aria-hidden="true">↗</span>
+</a>
+<a class="chat-link" href="https://vk.me/join/l8fU40f6duMfiOu6B_6wAyBSyVr0cct4ByA=" target="_blank" rel="noopener" data-chat="Английский язык">
+  <img class="chat-link__icon" src="assets/icons/vk.png" alt="" width="24" height="24" />
+  <span class="chat-link__name">Английский язык</span>
+  <span class="chat-link__arrow" aria-hidden="true">↗</span>
+</a>
+<a class="chat-link" href="https://vk.me/join/l8fU40f6duMfiOu6B_6wAyBSyVr0cct4ByA=" target="_blank" rel="noopener" data-chat="Введение в специальность">
+  <img class="chat-link__icon" src="assets/icons/vk.png" alt="" width="24" height="24" />
+  <span class="chat-link__name">Введение в специальность</span>
+  <span class="chat-link__arrow" aria-hidden="true">↗</span>
+</a>
+<a class="chat-link" href="https://vk.me/join/l8fU40f6duMfiOu6B_6wAyBSyVr0cct4ByA=" target="_blank" rel="noopener" data-chat="ОБЗР">
+  <img class="chat-link__icon" src="assets/icons/vk.png" alt="" width="24" height="24" />
+  <span class="chat-link__name">ОБЗР</span>
+  <span class="chat-link__arrow" aria-hidden="true">↗</span>
+</a>
+<a class="chat-link" href="https://vk.me/join/b_VsAjisOpxEcVaSYtWCCCanGQsyRvjhYNE=" target="_blank" rel="noopener" data-chat="Курсы">
+  <img class="chat-link__icon" src="assets/icons/vk.png" alt="" width="24" height="24" />
+  <span class="chat-link__name">Курсы</span>
+  <span class="chat-link__arrow" aria-hidden="true">↗</span>
+</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--teacher" id="teacher">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Всегда на связи</span>
+        <h2 class="section-title">Классный руководитель</h2>
+        <p class="section-sub">По вопросам учёбы и группы.</p>
+      </div>
+      <div id="teacherCard">
+<div class="teacher-card">
+  <div class="teacher-card__avatar" aria-hidden="true">ХИ</div>
+  <div class="teacher-card__body">
+    <span class="teacher-card__role">Классный руководитель</span>
+    <h3 class="teacher-card__name">Халикова Ирина Рифовна</h3>
+    <div class="contact-list">
+      <button class="contact contact--copy" type="button" data-copy="+7 917 753-14-58" data-copy-label="Телефон" data-copy-toast="Телефон скопирован" aria-label="Скопировать номер +7 917 753-14-58">
+        <span class="contact__icon contact__icon--phone"><img src="assets/icons/phone.png" alt="" width="34" height="34" /></span>
+        <span class="contact__text"><span class="contact__label">Телефон</span><span class="contact__value">+7 917 753-14-58</span></span>
+        <span class="contact__action">копировать</span>
+      </button>
+      <div class="contact">
+        <span class="contact__icon"><img src="assets/icons/vk.png" alt="" width="34" height="34" /></span>
+        <a class="contact__link" href="https://vk.com/agzhem" target="_blank" rel="noopener">
+          <span class="contact__label">ВКонтакте</span><span class="contact__value">@agzhem</span>
+        </a>
+        <button class="contact__copy" type="button" data-copy="@agzhem" data-copy-label="Ник ВКонтакте" data-copy-toast="Ник ВКонтакте скопирован" aria-label="Скопировать: Ник ВКонтакте" title="Скопировать"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg></button>
+      </div>
+    </div>
+    <p class="contact-hint">Нажмите на телефон или иконку справа — контакт скопируется.</p>
+  </div>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--list" id="list">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Все студенты</span>
+        <h2 class="section-title">Список группы</h2>
+        <p class="section-sub">Найдите нужного человека по имени или роли — или нажмите на карточку, чтобы открыть контакты.</p>
+      </div>
+
+      <div class="list-toolbar">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input type="search" id="studentSearch" placeholder="Найти студента или роль…" autocomplete="off" aria-label="Поиск по списку группы" />
+          <button class="search-clear" id="searchClear" type="button" aria-label="Очистить поиск" hidden>×</button>
+        </label>
+        <div class="filter-chips" id="filterChips" role="group" aria-label="Фильтры списка группы">
+          <button class="chip is-active" type="button" data-filter="all">Все <span>25</span></button>
+          <button class="chip" type="button" data-filter="active">Актив <span>9</span></button>
+          <button class="chip" type="button" data-filter="culture">Культорги <span>2</span></button>
+          <button class="chip" type="button" data-filter="responsible">Ответственные</button>
+          <button class="chip" type="button" data-filter="none">Без роли</button>
+        </div>
+      </div>
+
+      <p class="list-status" id="listStatus">Показано 25 из 25</p>
+
+      <div class="student-grid" id="studentGrid">
+<a class="student-card" href="students/01.html" data-id="1" data-name="Атабаева Азалия Данияровна" data-role="" data-active="false" data-search="атабаева азалия данияровна azaliaatabaeva18@gmail.com darlinglh">
+  <span class="student-card__top">
+    <span class="student-card__num">01</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Атабаева Азалия Данияровна</span>
+  <span class="student-card__role" aria-hidden="true"></span>
+</a>
+<a class="student-card" href="students/02.html" data-id="2" data-name="Байгускарова Лиана Рафисовна" data-role="" data-active="false" data-search="байгускарова лиана рафисовна lianabajguskarova@gmail.com id_617584088">
+  <span class="student-card__top">
+    <span class="student-card__num">02</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Байгускарова Лиана Рафисовна</span>
+  <span class="student-card__role" aria-hidden="true"></span>
+</a>
+<a class="student-card student-card--active" href="students/03.html" data-id="3" data-name="Бунин Андрей Иванович" data-role="Заместитель старосты" data-active="true" data-search="бунин андрей иванович заместитель старосты 63baam@gmail.com id208302652 andrei_bynun">
+  <span class="student-card__top">
+    <span class="student-card__num">03</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Бунин Андрей Иванович</span>
+  <span class="student-card__role"><span class="role-badge">Заместитель старосты</span></span>
+</a>
+<a class="student-card student-card--active" href="students/04.html" data-id="4" data-name="Воронина Анастасия Сергеевна" data-role="Культорг" data-active="true" data-search="воронина анастасия сергеевна культорг nastavoronina701@gmail.com crystalcastles.comm chiefkeefovvna">
+  <span class="student-card__top">
+    <span class="student-card__num">04</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Воронина Анастасия Сергеевна</span>
+  <span class="student-card__role"><span class="role-badge">Культорг</span></span>
+</a>
+<a class="student-card" href="students/05.html" data-id="5" data-name="Галиева Милена Рустамовна" data-role="" data-active="false" data-search="галиева милена рустамовна adzigova@mail.ru id391198811">
+  <span class="student-card__top">
+    <span class="student-card__num">05</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Галиева Милена Рустамовна</span>
+  <span class="student-card__role" aria-hidden="true"></span>
+</a>
+<a class="student-card" href="students/06.html" data-id="6" data-name="Игошина Софья Александровна" data-role="" data-active="false" data-search="игошина софья александровна igosins025@gmail.com id1126916867 sonikkk_075">
+  <span class="student-card__top">
+    <span class="student-card__num">06</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Игошина Софья Александровна</span>
+  <span class="student-card__role" aria-hidden="true"></span>
+</a>
+<a class="student-card" href="students/07.html" data-id="7" data-name="Ишбаева Алина Радиковна" data-role="" data-active="false" data-search="ишбаева алина радиковна ishbaeva_a11@mail.ru id805257751">
+  <span class="student-card__top">
+    <span class="student-card__num">07</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Ишбаева Алина Радиковна</span>
+  <span class="student-card__role" aria-hidden="true"></span>
+</a>
+<a class="student-card" href="students/08.html" data-id="8" data-name="Ишкулов Артём Азатович" data-role="" data-active="false" data-search="ишкулов артём азатович artemishkulov310110@gmail.com id457654958 exzo1ov">
+  <span class="student-card__top">
+    <span class="student-card__num">08</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Ишкулов Артём Азатович</span>
+  <span class="student-card__role" aria-hidden="true"></span>
+</a>
+<a class="student-card" href="students/09.html" data-id="9" data-name="Кочетовский Арсений Юрьевич" data-role="" data-active="false" data-search="кочетовский арсений юрьевич kocetovskijarsenij92@gmail.com id636509294">
+  <span class="student-card__top">
+    <span class="student-card__num">09</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Кочетовский Арсений Юрьевич</span>
+  <span class="student-card__role" aria-hidden="true"></span>
+</a>
+<a class="student-card student-card--active" href="students/10.html" data-id="10" data-name="Курманаева Ульяна Игоревна" data-role="Ответственная за журнал" data-active="true" data-search="курманаева ульяна игоревна ответственная за журнал mammatudy56@gmail.com id767876094 liyskaya_678">
+  <span class="student-card__top">
+    <span class="student-card__num">10</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Курманаева Ульяна Игоревна</span>
+  <span class="student-card__role"><span class="role-badge">Ответственная за журнал</span></span>
+</a>
+<a class="student-card student-card--active" href="students/11.html" data-id="11" data-name="Лешкова Ульяна Константиновна" data-role="Староста" data-active="true" data-search="лешкова ульяна константиновна староста leshkova.ulyanka@inbox.ru leshkova.ulyanka ullesko">
+  <span class="student-card__top">
+    <span class="student-card__num">11</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Лешкова Ульяна Константиновна</span>
+  <span class="student-card__role"><span class="role-badge">Староста</span></span>
+</a>
+<a class="student-card" href="students/12.html" data-id="12" data-name="Лукиенко Яна Олеговна" data-role="" data-active="false" data-search="лукиенко яна олеговна lukienkoana913@gmail.com id503097608">
+  <span class="student-card__top">
+    <span class="student-card__num">12</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Лукиенко Яна Олеговна</span>
+  <span class="student-card__role" aria-hidden="true"></span>
+</a>
+<a class="student-card" href="students/13.html" data-id="13" data-name="Миглинайте Мария Андреевна" data-role="" data-active="false" data-search="миглинайте мария андреевна mariamigl06@mail.ru id764255914 mashuhq">
+  <span class="student-card__top">
+    <span class="student-card__num">13</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Миглинайте Мария Андреевна</span>
+  <span class="student-card__role" aria-hidden="true"></span>
+</a>
+<a class="student-card student-card--active" href="students/14.html" data-id="14" data-name="Патрикеев Егор Николаевич" data-role="Ответственный за спортивные мероприятия" data-active="true" data-search="патрикеев егор николаевич ответственный за спортивные мероприятия patrikeeve10@gmail.com id621520606 foreeveeer1">
+  <span class="student-card__top">
+    <span class="student-card__num">14</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Патрикеев Егор Николаевич</span>
+  <span class="student-card__role"><span class="role-badge">Ответственный за спортивные мероприятия</span></span>
+</a>
+<a class="student-card" href="students/15.html" data-id="15" data-name="Переверзев Леонид Валерьевич" data-role="" data-active="false" data-search="переверзев леонид валерьевич plv.10.06.16@yandex.ru id1092029702 felikskkz">
+  <span class="student-card__top">
+    <span class="student-card__num">15</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Переверзев Леонид Валерьевич</span>
+  <span class="student-card__role" aria-hidden="true"></span>
+</a>
+<a class="student-card" href="students/16.html" data-id="16" data-name="Сафина Сати Айдаровна" data-role="" data-active="false" data-search="сафина сати айдаровна safina.audel@yandex.ru id764250355 urnydokils">
+  <span class="student-card__top">
+    <span class="student-card__num">16</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Сафина Сати Айдаровна</span>
+  <span class="student-card__role" aria-hidden="true"></span>
+</a>
+<a class="student-card student-card--active" href="students/17.html" data-id="17" data-name="Сафронов Павел Максимович" data-role="Ответственный за дежурство" data-active="true" data-search="сафронов павел максимович ответственный за дежурство budni.cheloveka10@bk.ru id785484152 helic0pter0_0">
+  <span class="student-card__top">
+    <span class="student-card__num">17</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Сафронов Павел Максимович</span>
+  <span class="student-card__role"><span class="role-badge">Ответственный за дежурство</span></span>
+</a>
+<a class="student-card student-card--active" href="students/18.html" data-id="18" data-name="Усманов Артур Ильнурович" data-role="Профорг" data-active="true" data-search="усманов артур ильнурович профорг turik20092010@gmail.com id833961577 o2o2oo22">
+  <span class="student-card__top">
+    <span class="student-card__num">18</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Усманов Артур Ильнурович</span>
+  <span class="student-card__role"><span class="role-badge">Профорг</span></span>
+</a>
+<a class="student-card" href="students/19.html" data-id="19" data-name="Усманов Руслан Ильнурович" data-role="" data-active="false" data-search="усманов руслан ильнурович ruslanusmanov278@gmail.com id565342380 neebyktoya">
+  <span class="student-card__top">
+    <span class="student-card__num">19</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Усманов Руслан Ильнурович</span>
+  <span class="student-card__role" aria-hidden="true"></span>
+</a>
+<a class="student-card" href="students/20.html" data-id="20" data-name="Хусаинова Азалия Рустамовна" data-role="" data-active="false" data-search="хусаинова азалия рустамовна azaliagoo534@gmail.com id825064100 azzz_h">
+  <span class="student-card__top">
+    <span class="student-card__num">20</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Хусаинова Азалия Рустамовна</span>
+  <span class="student-card__role" aria-hidden="true"></span>
+</a>
+<a class="student-card student-card--active" href="students/21.html" data-id="21" data-name="Чурилкина Анна Владимировна" data-role="Заместитель старосты" data-active="true" data-search="чурилкина анна владимировна заместитель старосты curilkinaanna815@icloud.com id831022588">
+  <span class="student-card__top">
+    <span class="student-card__num">21</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Чурилкина Анна Владимировна</span>
+  <span class="student-card__role"><span class="role-badge">Заместитель старосты</span></span>
+</a>
+<a class="student-card" href="students/22.html" data-id="22" data-name="Шагимарданов Айнур Ирекович" data-role="" data-active="false" data-search="шагимарданов айнур ирекович loxr.1@mail.ru id1075338430 loqryo">
+  <span class="student-card__top">
+    <span class="student-card__num">22</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Шагимарданов Айнур Ирекович</span>
+  <span class="student-card__role" aria-hidden="true"></span>
+</a>
+<a class="student-card" href="students/23.html" data-id="23" data-name="Шевченко Екатерина Антоновна" data-role="" data-active="false" data-search="шевченко екатерина антоновна lukincukkata@gmail.com tessayyo">
+  <span class="student-card__top">
+    <span class="student-card__num">23</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Шевченко Екатерина Антоновна</span>
+  <span class="student-card__role" aria-hidden="true"></span>
+</a>
+<a class="student-card student-card--active" href="students/24.html" data-id="24" data-name="Шереметьева Александра Владимировна" data-role="Культорг" data-active="true" data-search="шереметьева александра владимировна культорг seremetevasasa165@gmail.com id1077861676 sashikss_756">
+  <span class="student-card__top">
+    <span class="student-card__num">24</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Шереметьева Александра Владимировна</span>
+  <span class="student-card__role"><span class="role-badge">Культорг</span></span>
+</a>
+<a class="student-card" href="students/25.html" data-id="25" data-name="Юдин Роман Витальевич" data-role="" data-active="false" data-search="юдин роман витальевич yudin_roman11@mail.ru id601948049">
+  <span class="student-card__top">
+    <span class="student-card__num">25</span>
+    <span class="student-card__arrow" aria-hidden="true">→</span>
+  </span>
+  <span class="student-card__name">Юдин Роман Витальевич</span>
+  <span class="student-card__role" aria-hidden="true"></span>
+</a>
+      </div>
+
+      <div class="no-results" id="noResults" hidden>
+        <span class="no-results__icon" aria-hidden="true">🔎</span>
+        <p>Никого не нашли. Попробуйте другое имя или сбросьте фильтр.</p>
+        <button class="btn-text" id="resetFilters" type="button">Сбросить поиск и фильтры</button>
+      </div>
+
+      <p class="grid-note">Всего в группе: <strong id="studentCount">25</strong> человек.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">1Р2</div>
+    <div class="site-footer__meta">
+      <p class="site-footer__years">2026-2030 <span>· годы обучения</span></p>
+      <p class="site-footer__credit">Сайт создан Лешковой Ульяной</p>
+    </div>
+  </div>
+  <div class="container site-footer__legal">
+    <p class="site-footer__note">Публикуя телефоны, почту и ссылки на соцсети, студенты группы дали согласие на обработку и публикацию персональных данных в рамках этого сайта. Данные не передаются третьим лицам.</p>
+    <p class="site-footer__links">
+      <button class="footer-link" id="footerInstall" type="button">Установить приложение</button>
+      <button class="footer-link" id="footerView" type="button">Мобильная версия</button>
+      <a class="footer-link" href="admin.html">Управление сайтом</a>
+      <a class="footer-link" href="#main">Наверх ↑</a>
+    </p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Вернуться наверх" title="Наверх">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data/group-data.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

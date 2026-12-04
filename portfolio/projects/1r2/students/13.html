@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Миглинайте Мария Андреевна — 1Р2</title>
+<meta name="description" content="Личная страница студента группы 1Р2: дата рождения и контакты." />
+<meta name="theme-color" content="#f4fafa" id="metaTheme" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="../manifest.webmanifest" />
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="1Р2" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/style.css" />
+<script>(function(){try{var p=new URLSearchParams(location.search);var q=p.get('theme');var t=q==='dark'||q==='light'?q:localStorage.getItem('group_1r2_theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);if(p.get('shot')==='1'){document.documentElement.setAttribute('data-shot','1');}}catch(e){}})();</script>
+</head>
+<body class="person-page" data-root="../" data-student-id="13">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<header class="site-header site-header--compact">
+  <div class="container site-header__inner">
+    <a class="brand" href="../index.html" aria-label="1Р2 — на главную">
+      <span class="brand__mark">1Р2</span>
+      <span class="brand__text">учебная группа</span>
+    </a>
+    <div class="header-controls">
+      <button class="icon-btn view-toggle" id="viewToggle" type="button" aria-label="Открыть мобильную версию сайта" title="Мобильная версия сайта">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.6"></rect><path d="M10.6 5.4h2.8"></path></svg>
+      </button>
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему" aria-pressed="false" title="Светлая / тёмная тема">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="person-main">
+  <div class="container">
+    <div id="personRoot">
+      <article class="person-card person-card--loading">
+        <p class="person-loading">Загружаем страницу…</p>
+      </article>
+    </div>
+    <a class="back-link back-link--bottom" href="../index.html#list"><span aria-hidden="true">←</span> Вернуться к списку группы</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">1Р2</div>
+    <div class="site-footer__meta">
+      <p class="site-footer__years">2026-2030 <span>· годы обучения</span></p>
+      <p class="site-footer__credit">Сайт создан Лешковой Ульяной</p>
+    </div>
+  </div>
+  <div class="container site-footer__legal">
+    <p class="site-footer__note">Публикуя телефоны, почту и ссылки на соцсети, студенты группы дали согласие на обработку и публикацию персональных данных в рамках этого сайта. Данные не передаются третьим лицам.</p>
+    <p class="site-footer__links">
+      <button class="footer-link" id="footerView" type="button">Мобильная версия</button>
+      <a class="footer-link" href="../index.html#list">Список группы</a>
+      <a class="footer-link" href="../index.html">На главную</a>
+    </p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Вернуться наверх" title="Наверх">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../data/group-data.js"></script>
+<script src="../js/script.js"></script>
+</body>
+</html>

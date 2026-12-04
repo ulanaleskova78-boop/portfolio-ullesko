@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Админ-панель — 1Р2</title>
+<meta name="description" content="Панель управления сайтом учебной группы 1Р2." />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#f4fafa" id="metaTheme" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="1Р2" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/admin.css" />
+<script>(function(){try{var t=localStorage.getItem('group_1r2_theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body class="admin-page" data-root="">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<header class="site-header site-header--compact">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="1Р2 — на главную">
+      <span class="brand__mark">1Р2</span>
+      <span class="brand__text">учебная группа</span>
+    </a>
+    <div class="header-controls">
+      <a class="back-link admin-back" href="index.html"><span aria-hidden="true">←</span> На сайт</a>
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему" aria-pressed="false" title="Светлая / тёмная тема">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="admin-main">
+  <section class="admin-login" id="adminLogin">
+    <div class="container">
+      <div class="admin-login__card">
+        <span class="section-kicker">Панель старосты</span>
+        <h1 class="admin-login__title">Управление сайтом</h1>
+        <p class="admin-login__lead">
+          Здесь можно менять роли, добавлять студентов, редактировать контакты учителя, чаты и тексты.
+          Изменения сразу видны на сайте в этом браузере.
+        </p>
+        <form class="admin-login__form" id="loginForm">
+          <label class="admin-field">
+            <span>PIN</span>
+            <input type="password" id="pinInput" inputmode="numeric" autocomplete="current-password" placeholder="••••" maxlength="32" />
+          </label>
+          <button class="admin-btn admin-btn--primary" type="submit">Войти</button>
+        </form>
+        <p class="admin-login__hint">PIN по умолчанию: <b>1r2</b>. Его можно сменить в настройках после входа.</p>
+        <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Вернуться на сайт</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-app" id="adminApp" hidden>
+    <div class="container">
+      <div class="admin-head">
+        <div class="admin-head__copy">
+          <span class="section-kicker">Админ-панель</span>
+          <h1 class="admin-head__title">Данные группы</h1>
+          <p class="admin-head__lead">Сохраните изменения и опубликуйте файл <code>data/group-data.js</code>, чтобы их увидели все.</p>
+        </div>
+        <div class="admin-head__actions">
+          <button class="admin-btn admin-btn--primary" id="saveBtn" type="button">Сохранить</button>
+          <button class="admin-btn" id="publishBtn" type="button">Опубликовать</button>
+          <a class="admin-btn admin-btn--ghost" href="index.html">На сайт ↗</a>
+          <button class="admin-btn admin-btn--ghost" id="logoutBtn" type="button">Выйти</button>
+        </div>
+      </div>
+
+      <div class="admin-status" id="adminStatus" role="status" aria-live="polite"></div>
+
+      <div class="admin-tabs" id="adminTabs" role="tablist" aria-label="Разделы админ-панели">
+        <button class="admin-tab is-active" type="button" data-tab="students" role="tab" aria-selected="true">Студенты</button>
+        <button class="admin-tab" type="button" data-tab="roles" role="tab" aria-selected="false">Роли и актив</button>
+        <button class="admin-tab" type="button" data-tab="chats" role="tab" aria-selected="false">Чаты</button>
+        <button class="admin-tab" type="button" data-tab="teacher" role="tab" aria-selected="false">Учитель</button>
+        <button class="admin-tab" type="button" data-tab="settings" role="tab" aria-selected="false">Настройки</button>
+      </div>
+
+      <section class="admin-panel is-active" id="panel-students" data-panel="students">
+        <div class="admin-panel__head">
+          <div>
+            <h2 class="admin-panel__title">Студенты <span class="admin-count" id="adminStudentCount"></span></h2>
+            <p class="admin-panel__sub">Роль в активе делает карточку цветной и добавляет человека в раздел «Актив».</p>
+          </div>
+          <button class="admin-btn admin-btn--primary" id="addStudent" type="button">+ Добавить студента</button>
+        </div>
+        <div class="admin-toolbar">
+          <label class="admin-search">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input type="search" id="adminStudentSearch" placeholder="Найти студента…" autocomplete="off" />
+          </label>
+          <span class="admin-toolbar__hint">Изменения сохраняются кнопкой «Сохранить».</span>
+        </div>
+        <div class="admin-students" id="adminStudents"></div>
+      </section>
+
+      <section class="admin-panel" id="panel-roles" data-panel="roles" hidden>
+        <div class="admin-panel__head">
+          <div>
+            <h2 class="admin-panel__title">Роли и актив</h2>
+            <p class="admin-panel__sub">Описания видны в разделе «Кто есть кто». Порядок карточек актива можно менять.</p>
+          </div>
+          <button class="admin-btn admin-btn--primary" id="addRole" type="button">+ Добавить роль</button>
+        </div>
+        <div class="admin-roles" id="adminRoles"></div>
+        <div class="admin-subhead">
+          <h3>Порядок карточек актива</h3>
+          <p>Стрелки меняют порядок на главной странице.</p>
+        </div>
+        <div class="admin-order" id="adminActiveOrder"></div>
+      </section>
+
+      <section class="admin-panel" id="panel-chats" data-panel="chats" hidden>
+        <div class="admin-panel__head">
+          <div>
+            <h2 class="admin-panel__title">Чаты группы</h2>
+            <p class="admin-panel__sub">Название видно на сайте, ссылка открывается по клику.</p>
+          </div>
+          <button class="admin-btn admin-btn--primary" id="addChat" type="button">+ Добавить чат</button>
+        </div>
+        <div class="admin-chats" id="adminChats"></div>
+      </section>
+
+      <section class="admin-panel" id="panel-teacher" data-panel="teacher" hidden>
+        <div class="admin-panel__head">
+          <div>
+            <h2 class="admin-panel__title">Классный руководитель</h2>
+            <p class="admin-panel__sub">Контакты показываются в блоке «Классный руководитель».</p>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-grid admin-grid--2">
+            <label class="admin-field"><span>ФИО</span><input type="text" id="teacherName" data-teacher="name" /></label>
+            <label class="admin-field"><span>Телефон (11 цифр)</span><input type="text" id="teacherPhone" data-teacher="phoneRaw" inputmode="tel" /></label>
+            <label class="admin-field"><span>ВКонтакте (ник без @)</span><input type="text" id="teacherVk" data-teacher="vk" /></label>
+            <label class="admin-field"><span>Почта (необязательно)</span><input type="email" id="teacherEmail" data-teacher="email" /></label>
+          </div>
+          <div class="admin-actions-row">
+            <button class="admin-btn admin-btn--primary" id="saveTeacher" type="button">Сохранить учителя</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="panel-settings" data-panel="settings" hidden>
+        <div class="admin-panel__head">
+          <div>
+            <h2 class="admin-panel__title">Настройки</h2>
+            <p class="admin-panel__sub">Тексты главной страницы, PIN и публикация данных.</p>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3 class="admin-card__title">Основное</h3>
+          <div class="admin-grid admin-grid--2">
+            <label class="admin-field"><span>Название группы</span><input type="text" id="metaGroup" data-meta="group" /></label>
+            <label class="admin-field"><span>Годы обучения</span><input type="text" id="metaYears" data-meta="years" /></label>
+          </div>
+          <label class="admin-field"><span>Подзаголовок на главной</span><input type="text" id="metaLead" data-meta="lead" /></label>
+          <label class="admin-field"><span>Текст согласия в подвале</span><textarea id="metaFooterNote" data-meta="footerNote" rows="3"></textarea></label>
+          <div class="admin-actions-row">
+            <button class="admin-btn admin-btn--primary" id="saveSettings" type="button">Сохранить настройки</button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3 class="admin-card__title">Публикация</h3>
+          <p class="admin-card__text">
+            «Сохранить» записывает данные в этот браузер. Чтобы изменения увидели все, нажмите «Опубликовать»:
+            браузер предложит сохранить файл <code>data/group-data.js</code> — замените им файл на хостинге.
+          </p>
+          <div class="admin-actions-row">
+            <button class="admin-btn admin-btn--primary" id="publishBtn2" type="button">Опубликовать group-data.js</button>
+            <button class="admin-btn" id="exportJsonBtn" type="button">Скачать JSON</button>
+            <label class="admin-btn" for="importInput">Импортировать файл</label>
+            <input type="file" id="importInput" accept=".js,.json,application/json,text/javascript" hidden />
+          </div>
+          <details class="admin-help">
+            <summary>Как это работает</summary>
+            <p>Сайт статический: у него нет сервера и базы данных. Поэтому админка хранит черновик в localStorage, а опубликованный файл <code>data/group-data.js</code> становится новыми данными для всех посетителей.</p>
+          </details>
+        </div>
+
+        <div class="admin-card">
+          <h3 class="admin-card__title">PIN-код</h3>
+          <p class="admin-card__text">Простая защита от случайных посетителей. Не используйте важный пароль.</p>
+          <div class="admin-inline">
+            <label class="admin-field"><span>Новый PIN</span><input type="text" id="pinChange" maxlength="32" placeholder="Например, 1r2-2026" /></label>
+            <button class="admin-btn" id="savePin" type="button">Сменить PIN</button>
+          </div>
+        </div>
+
+        <div class="admin-card admin-card--danger">
+          <h3 class="admin-card__title">Сброс</h3>
+          <p class="admin-card__text">Удаляет черновик из этого браузера и возвращает данные из файла <code>data/group-data.js</code>.</p>
+          <button class="admin-btn admin-btn--danger" id="resetData" type="button">Сбросить локальные изменения</button>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer admin-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">1Р2</div>
+    <div class="site-footer__meta">
+      <p class="site-footer__years">2026-2030 <span>· годы обучения</span></p>
+      <p class="site-footer__credit">Админ-панель · сайт создан Лешковой Ульяной</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data/group-data.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

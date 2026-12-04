@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ullesko — портфолио</title>
+<meta name="description" content="Портфолио ullesko: обо мне, что умею и мои проекты." />
+<meta name="theme-color" content="#E8DDDD" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!-- ================= ПЛАВАЮЩИЙ ФОН ================= -->
+<div class="blobs" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <span class="blob b4"></span>
+</div>
+
+<!-- летающие лепестки, листики и блики -->
+<div class="floaties" id="floaties" aria-hidden="true">
+  <span class="floaty petal" style="--x:6vw;--size:20px;--dur:34s;--delay:-2s;--drift:5vw"></span>
+  <span class="floaty leaf"  style="--x:18vw;--size:16px;--dur:42s;--delay:-12s;--drift:-6vw"></span>
+  <span class="floaty spark" style="--x:27vw;--size:10px;--dur:26s;--delay:-6s;--drift:4vw"></span>
+  <span class="floaty petal" style="--x:38vw;--size:26px;--dur:48s;--delay:-20s;--drift:-4vw"></span>
+  <span class="floaty leaf"  style="--x:49vw;--size:22px;--dur:38s;--delay:-9s;--drift:7vw"></span>
+  <span class="floaty spark" style="--x:58vw;--size:12px;--dur:30s;--delay:-16s;--drift:-5vw"></span>
+  <span class="floaty petal" style="--x:67vw;--size:18px;--dur:44s;--delay:-27s;--drift:6vw"></span>
+  <span class="floaty leaf"  style="--x:76vw;--size:28px;--dur:36s;--delay:-4s;--drift:-7vw"></span>
+  <span class="floaty spark" style="--x:84vw;--size:9px;--dur:24s;--delay:-14s;--drift:3vw"></span>
+  <span class="floaty petal" style="--x:92vw;--size:22px;--dur:40s;--delay:-22s;--drift:-4vw"></span>
+  <span class="floaty leaf"  style="--x:12vw;--size:14px;--dur:50s;--delay:-33s;--drift:5vw"></span>
+  <span class="floaty petal" style="--x:44vw;--size:14px;--dur:32s;--delay:-8s;--drift:-5vw"></span>
+  <span class="floaty spark" style="--x:71vw;--size:14px;--dur:28s;--delay:-19s;--drift:6vw"></span>
+  <span class="floaty leaf"  style="--x:96vw;--size:18px;--dur:46s;--delay:-30s;--drift:-3vw"></span>
+</div>
+
+<!-- ================= ШАПКА ================= -->
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="#hero" class="logo">ullesko<span class="logo__dot">.</span></a>
+    <nav class="nav" id="nav">
+      <a href="#about" class="nav__link">Обо мне</a>
+      <a href="#skills" class="nav__link">Что умею</a>
+      <a href="#works" class="nav__link">Мои проекты</a>
+      <a href="#contact" class="nav__link">Связь со мной</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= ГЕРОЙ ================= -->
+<section class="hero" id="hero">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <p class="eyebrow reveal">Здравствуйте! Это моё портфолио</p>
+      <h1 class="hero__title">
+        <span class="line"><span>Ульяна</span></span>
+        <span class="line"><span class="accent">Лешкова</span></span>
+      </h1>
+      <p class="hero__role reveal">Студентка 1 курса <span class="dot">·</span> Салават</p>
+      <p class="hero__direction reveal">Разработка ПО · Фото и графика · Монтаж видео · Тексты</p>
+      <p class="hero__sub reveal">
+        Учусь в СКОиПТ, осваиваю разработку и люблю создавать: графику, видео и тексты.
+        Здесь собрано всё, чем я горжусь — заглядывайте.
+      </p>
+      <div class="hero__btns reveal">
+        <a href="#works" class="btn btn--fill">Смотреть проекты</a>
+        <a href="#about" class="btn btn--ghost">Обо мне</a>
+      </div>
+      <div class="hero__stats reveal">
+        <div class="stat"><b data-count="0" id="statWorks">0</b><span>проектов</span></div>
+        <div class="stat"><b data-count="1">1</b><span>курс, СКОиПТ</span></div>
+        <div class="stat"><b data-count="4">4</b><span>направления работы</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span></span></div>
+</section>
+
+<!-- ================= ОБО МНЕ ================= -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section__head reveal">
+      <p class="eyebrow">01 — знакомство</p>
+      <h2 class="section__title">Немного <em>обо мне</em></h2>
+    </div>
+
+    <div class="about__grid">
+      <div class="about__card reveal">
+        <div class="about__avatar">🌸</div>
+        <p class="about__quote">«Сделано с любовью к деталям»</p>
+        <p class="about__bio">Учусь в СКОиПТ, осваиваю разработку, люблю создавать: графику, видео и тексты.</p>
+      </div>
+
+      <div class="about__info">
+        <ul class="info__list">
+          <li class="reveal"><span class="info__key">Имя</span><span class="info__val">Лешкова Ульяна</span></li>
+          <li class="reveal"><span class="info__key">Где учусь</span><span class="info__val">Салаватский колледж образования и профессиональных технологий (СКОиПТ)</span></li>
+          <li class="reveal"><span class="info__key">Специальность</span><span class="info__val">Разработка и управление программным обеспечением</span></li>
+          <li class="reveal"><span class="info__key">Курс</span><span class="info__val">1 курс</span></li>
+          <li class="reveal"><span class="info__key">Город</span><span class="info__val">Салават</span></li>
+          <li class="reveal"><span class="info__key">Цель</span><span class="info__val">Стать программистом / учителем информатики</span></li>
+          <li class="reveal"><span class="info__key">Хобби</span><span class="info__val">Музыка</span></li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Фото и графика</span>
+          <span class="tag">Написание текстов</span>
+          <span class="tag">Офис-программы</span>
+          <span class="tag">Монтаж видео</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ЧТО УМЕЮ ================= -->
+<section class="section section--alt" id="skills">
+  <div class="container">
+    <div class="section__head reveal">
+      <p class="eyebrow">02 — сильные стороны</p>
+      <h2 class="section__title">Что я <em>умею</em></h2>
+      <p class="section__lead">Четыре направления, в которых я работаю чаще всего.</p>
+    </div>
+
+    <div class="skills__grid">
+      <article class="ability reveal">
+        <span class="ability__icon">📸</span>
+        <h3 class="ability__title">Фото и графика</h3>
+        <p class="ability__text">Обработка изображений, визуал для проектов, постов и учебных работ.</p>
+      </article>
+      <article class="ability reveal">
+        <span class="ability__icon">✍️</span>
+        <h3 class="ability__title">Написание текстов</h3>
+        <p class="ability__text">Статьи, описания, доклады — структурно, аккуратно и по делу.</p>
+      </article>
+      <article class="ability reveal">
+        <span class="ability__icon">📊</span>
+        <h3 class="ability__title">Офис-программы</h3>
+        <p class="ability__text">Word и PowerPoint: документы, презентации, оформление и структура.</p>
+      </article>
+      <article class="ability reveal">
+        <span class="ability__icon">🎬</span>
+        <h3 class="ability__title">Монтаж видео</h3>
+        <p class="ability__text">CapCut: ролики, клипы и вертикальный контент — от склейки до финального вида.</p>
+      </article>
+    </div>
+
+    <div class="tools reveal">
+      <span class="tools__label">Работаю в:</span>
+      <div class="tags">
+        <span class="tag">PowerPoint</span>
+        <span class="tag">Word</span>
+        <span class="tag">CapCut</span>
+        <span class="tag">Telegram</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= МОИ ПРОЕКТЫ ================= -->
+<section class="section" id="works">
+  <div class="container">
+    <div class="section__head reveal">
+      <p class="eyebrow">03 — мои проекты</p>
+      <h2 class="section__title">Мои <em>проекты</em></h2>
+      <p class="section__lead">Учебные и личные работы. Свой проект можно добавить кнопкой ниже: картинка, название и описание — всё сохраняется прямо в браузере.</p>
+    </div>
+
+    <div class="works__grid" id="worksGrid"></div>
+
+    <div class="works__empty" id="worksEmpty">
+      <p>Пока пусто — добавь первый проект ✍️</p>
+    </div>
+
+    <div class="works__cta reveal">
+      <button class="btn btn--fill" data-open-upload>+ Добавить мой проект</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= КОНТАКТЫ ================= -->
+<section class="section section--alt" id="contact">
+  <div class="container contact">
+    <div class="section__head reveal">
+      <p class="eyebrow">04 — связь</p>
+      <h2 class="section__title">Напиши <em>мне</em></h2>
+      <p class="section__lead">Лучший способ связаться — Telegram. Буду рада обратной связи и предложениям.</p>
+    </div>
+
+    <div class="contacts reveal">
+      <a class="contact-card" href="https://t.me/ullesko" target="_blank" rel="noopener" title="Открыть Telegram в новой вкладке">
+        <span class="contact-card__icon">✈️</span>
+        <span class="contact-card__key">Telegram</span>
+        <span class="contact-card__val">@ullesko</span>
+        <span class="contact-card__go">открыть в Telegram ↗</span>
+      </a>
+      <a class="contact-card" href="https://mail.inbox.ru/" target="_blank" rel="noopener" title="Открыть веб-почту в новой вкладке">
+        <span class="contact-card__icon">✉️</span>
+        <span class="contact-card__key">E-mail</span>
+        <span class="contact-card__val">leshkova.ulyanka@inbox.ru</span>
+        <span class="contact-card__go">написать на почту ↗</span>
+      </a>
+      <div class="contact-card contact-card--static">
+        <span class="contact-card__icon">📍</span>
+        <span class="contact-card__key">Город</span>
+        <span class="contact-card__val">Салават</span>
+      </div>
+    </div>
+
+    <div class="contact__cta reveal">
+      <a class="btn btn--fill" href="https://t.me/ullesko" target="_blank" rel="noopener">Написать в Telegram</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© <span id="year"></span> — Ульяна Лешкова</span>
+    <a href="#hero">наверх ↑</a>
+  </div>
+</footer>
+
+<!-- ================= МОДАЛКА ЗАГРУЗКИ РАБОТЫ ================= -->
+<div class="modal" id="uploadModal" aria-hidden="true">
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+    <button class="modal__close" id="modalClose" aria-label="Закрыть">✕</button>
+    <h3 id="uploadTitle">Новый проект</h3>
+
+    <div class="drop" id="dropZone">
+      <input type="file" id="workFile" accept="image/*" hidden />
+      <div class="drop__inner">
+        <span class="drop__icon">🖼️</span>
+        <p>Перетащи изображение<br />или <b>нажми, чтобы выбрать</b></p>
+      </div>
+      <img class="drop__preview" id="workPreview" alt="" hidden />
+    </div>
+
+    <div class="field">
+      <label for="workTitle">Название проекта</label>
+      <input type="text" id="workTitle" placeholder="Мой первый проект" />
+    </div>
+    <div class="field">
+      <label for="workDesc">Описание</label>
+      <textarea id="workDesc" rows="3" placeholder="Коротко о проекте: что это, для чего и какими программами сделано"></textarea>
+    </div>
+
+    <div class="modal__actions">
+      <button class="btn btn--fill" id="saveWork">Сохранить проект</button>
+      <button class="btn btn--plain" id="cancelWork">Отмена</button>
+    </div>
+    <p class="status-msg" id="uploadStatus"></p>
+  </div>
+</div>
+
+<!-- ================= ТОСТ ================= -->
+<div class="toast" id="toast"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
